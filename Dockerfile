@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Atmosphere-Rebuild-Time: 2024-06-25T22:49:25Z
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2023.2@sha256:317dbc0734585848f00a9659313dd00763e32500d67fe1aed1d67e9c4044d76d AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2023.2@sha256:b0baed635a4d1cb1f5a58e6fcc286ebeebf72ce699c4a76ed4f0802972847b87 AS build
 RUN --mount=type=bind,from=glance,source=/,target=/src/glance,readwrite \
     --mount=type=bind,from=glance_store,source=/,target=/src/glance_store,readwrite <<EOF bash -xe
 uv pip install \
