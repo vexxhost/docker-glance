@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Atmosphere-Rebuild-Time: 2024-06-25T22:49:25Z
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2023.1@sha256:d08017181ca5ad0772b871f4142471c9149ddf9b23346db0abdb8f2301d21538 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2023.1@sha256:d05a54cd2b255c23accabc9ed32dd1113cc6ba076981795cb5662f263a013372 AS build
 RUN --mount=type=bind,from=glance,source=/,target=/src/glance,readwrite \
     --mount=type=bind,from=glance_store,source=/,target=/src/glance_store,readwrite <<EOF bash -xe
 uv pip install \
@@ -16,7 +16,7 @@ ADD --chmod=644 \
     https://github.com/storpool/storpool-openstack-integration/raw/master/drivers/os_brick/openstack/antelope/storpool.py \
     /var/lib/openstack/lib/python3.10/site-packages/os_brick/initiator/connectors/storpool.py
 
-FROM ghcr.io/vexxhost/python-base:2023.1@sha256:e5b1bb6efd4bdb5503e342e3a089cb4d3382e5717df387d85221335bf050d89f
+FROM ghcr.io/vexxhost/python-base:2023.1@sha256:f0289f3990fe4517377ea9b6c1dc7cc4bff6fe1408e891ae9ca001e88b29fca9
 RUN \
     groupadd -g 42424 glance && \
     useradd -u 42424 -g 42424 -M -d /var/lib/glance -s /usr/sbin/nologin -c "Glance User" glance && \
