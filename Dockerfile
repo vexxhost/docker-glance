@@ -16,7 +16,7 @@ ADD --chmod=644 \
     https://github.com/storpool/storpool-openstack-integration/raw/master/drivers/os_brick/openstack/caracal/storpool.py \
     /var/lib/openstack/lib/python3.12/site-packages/os_brick/initiator/connectors/storpool.py
 
-FROM ghcr.io/vexxhost/python-base:2024.2@sha256:03da21a9c63df7633ae7d818ba076a4c2d6145ca11cfe33383ec840aa45d9b01
+FROM ghcr.io/vexxhost/python-base:2024.2@sha256:1ab5b26aa47d0469f4bb4c9c2c3645e2cb749a46f561334d4076291a3dd906af
 RUN \
     groupadd -g 42424 glance && \
     useradd -u 42424 -g 42424 -M -d /var/lib/glance -s /usr/sbin/nologin -c "Glance User" glance && \
