@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: © 2025 VEXXHOST, Inc.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:143de652cd43c712e4c6a22c89f397ce3d78d6814f2aecc084d6f46ee7ec9f29 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:cfbcb37ea96b120160efe6039e3a8cdb5c80ab80174359c51c546f4877767384 AS build
 RUN --mount=type=bind,from=glance,source=/,target=/src/glance,readwrite \
     --mount=type=bind,from=glance_store,source=/,target=/src/glance_store,readwrite <<EOF bash -xe
 uv pip install \
@@ -15,7 +15,7 @@ ADD --chmod=644 \
     https://github.com/storpool/storpool-openstack-integration/raw/master/drivers/os_brick/openstack/caracal/storpool.py \
     /var/lib/openstack/lib/python3.12/site-packages/os_brick/initiator/connectors/storpool.py
 
-FROM ghcr.io/vexxhost/python-base:2025.2@sha256:d7db42ecaf72af941d336e78ca09c3bb477b5d1ab46c5acfba8923569460119e
+FROM ghcr.io/vexxhost/python-base:2025.2@sha256:92cbeb54af21c7cfab9054201eacc800a7b9f4884cb01832d52e3f697576edf4
 RUN \
     groupadd -g 42424 glance && \
     useradd -u 42424 -g 42424 -M -d /var/lib/glance -s /usr/sbin/nologin -c "Glance User" glance && \
