@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: © 2025 VEXXHOST, Inc.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:a03716d33d86947710f8123ac703267c9f2de455b7bfa5ee0d93577340b8a298 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:143de652cd43c712e4c6a22c89f397ce3d78d6814f2aecc084d6f46ee7ec9f29 AS build
 RUN --mount=type=bind,from=glance,source=/,target=/src/glance,readwrite \
     --mount=type=bind,from=glance_store,source=/,target=/src/glance_store,readwrite <<EOF bash -xe
 uv pip install \
